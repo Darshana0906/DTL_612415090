@@ -1,0 +1,385 @@
+% This is not OFFICIAL TEMPLATE OF COEPTech UNI
+% compile with XeLaTeX
+\documentclass[dvipsnames,mathserif,aspectratio=169,10pt]{beamer}
+%you can change aspect ratio
+\setbeamertemplate{footline}[frame number]
+\setbeamercolor{footline}{fg=black}
+\setbeamerfont{footline}{series=\bfseries}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{ragged2e}
+\setbeamertemplate{caption}[numbered]
+
+\usetheme{Frankfurt}%1
+%\usetheme{Darmstadt}%1
+
+% for RTL liste
+\makeatletter
+\newcommand{\RTListe}{\raggedleft\rightskip\leftm}
+\newcommand{\leftm}{\@totalleftmargin}
+\makeatother
+
+
+% RTL frame title
+\setbeamertemplate{frametitle}
+{\vspace*{-1mm}
+  \nointerlineskip
+    \begin{beamercolorbox}[sep=0.3cm,ht=2.2em,wd=\paperwidth]{frametitle}
+        \vbox{}\vskip-2ex%
+        \strut\hskip1ex\insertframetitle\strut
+        \vskip-0.8ex%
+    \end{beamercolorbox}
+}
+% align subsection in toc
+\makeatletter
+\setbeamertemplate{subsection in toc}
+{\leavevmode\rightskip=5ex%
+  \llap{\raise0.1ex\beamer@usesphere{subsection number projected}{bigsphere}\kern1ex}%
+  \inserttocsubsection\par%
+}
+\makeatother
+%LOGO
+\logo{%
+  \makebox[0.98\paperwidth,]{
+    \includegraphics[width=0.80cm,keepaspectratio]{Logos/COEP-Tech-Pune-Logo-3013335431.png} \hspace{5cm}
+    \includegraphics[scale=0.20]{Logos/co.png}
+    \hfill
+    \includegraphics[]{Logos/Logo.png}
+    
+  }
+}
+%\logo{\includegraphics[height=1cm]{COEP-Tech-Pune-Logo-3013335431.png}}
+% RTL triangle for itemize
+\setbeamertemplate{itemize item}{\scriptsize\raise1.25pt\hbox{\donotcoloroutermaths$\blacktriangleleft$}} 
+
+%\setbeamertemplate{itemize item}{\rule{4pt}{4pt}}
+
+\defbeamertemplate{enumerate item}{square2}
+{\LR{
+    %
+    \hbox{%
+    \usebeamerfont*{item projected}%
+    \usebeamercolor[bg]{item projected}%
+    \vrule width2.25ex height1.85ex depth.4ex%
+    \hskip-2.25ex%
+    \hbox to2.25ex{%
+      \hfil%
+      {\color{fg}\insertenumlabel}%
+      \hfil}%
+  }%
+}}
+
+\setbeamertemplate{enumerate item}[square2]
+\setbeamertemplate{navigation symbols}{}
+
+\title[About] %optional
+{Database Management System}
+
+
+
+\author % (optional)
+{Darshana Kulkarni\\
+MIS : 612415090}
+
+
+\institute[VFU] % (optional)
+{
+  
+  SY B.Tech Student\\
+  Department of Computer Science and Engineering
+
+}
+
+
+
+
+\begin{document}
+
+
+
+
+\begin{frame}
+\maketitle
+\transfade[duration=0.2]
+\end{frame}
+
+
+%
+ \footnotesize \tableofcontents   
+%
+\section{Abstract}
+\begin{frame}{Abstract}
+    \begin{itemize}
+        \item A Database Management System (DBMS) is a soft-
+ware system designed to efficiently store, manage, and retrieve
+large volumes of structured data. 
+        \item With the rapid growth of
+data in modern applications, DBMS plays a crucial role in
+\textbf{ensuring data consistency, integrity, security, and availability}.
+        \item This slidedeck provides an overview of database management
+systems, \textbf{highlighting their fundamental concepts, architecture,
+and core functionalities} such as data modeling, query processing,
+transaction management, and concurrency control.
+Index Terms—relational, hierarchical, network, and object-
+oriented
+    \end{itemize}
+    \transfade[duration=0.2]
+\end{frame}
+%
+\section{Introduction}
+
+\begin{frame}{Introduction to DBMS}
+
+\textbf{Problems with File-Based Systems}
+\begin{itemize}
+    \item Data redundancy
+    \item Data inconsistency
+    \item Poor data security
+    \item Difficult and slow data access
+\end{itemize}
+
+\vspace{0.2cm}
+
+\textbf{Need for DBMS}
+\begin{itemize}
+    \item Overcomes limitations of file-based systems
+    \item Provides systematic data organization
+\end{itemize}
+
+\vspace{0.2cm}
+
+\textbf{Key Features}
+\begin{itemize}
+    \item Data consistency and integrity
+    \item Security and access control
+    \item Multi-user support and large data handling
+\end{itemize}
+
+
+\end{frame}
+
+
+
+\section{Methodology}
+
+\begin{frame}{Methodology}{Overview}
+
+\textbf{DBMS Methodology involves systematic processes for:}
+\begin{enumerate}
+    \item Data Storage
+    \item Data Retrieval
+    \item Data Manipulation
+\end{enumerate}
+
+\vspace{0.4cm}
+
+\textbf{Data Modeling}
+\begin{itemize}
+    \item Data is modeled using appropriate data models
+    \item Common models:
+    \begin{itemize}
+        \item Relational
+        \item Hierarchical
+        \item Object-Oriented
+    \end{itemize}
+    \item Relational model is widely used due to simplicity and flexibility
+\end{itemize}
+
+\end{frame}
+\begin{frame}{Methodology}{Data Models and Relational Algebra}
+
+\textbf{Data Models}
+\begin{itemize}
+    \item Define logical structure of the database
+    \item Determine how data is stored and accessed
+    \item Relational model represents data as:
+    \begin{itemize}
+        \item Tables (rows and columns)
+        \item Relationships via primary and foreign keys
+    \end{itemize}
+\end{itemize}
+
+\vspace{0.4cm}
+
+\textbf{Relational Algebra Operations}
+\begin{itemize}
+    \item Key operations:
+    \begin{itemize}
+        \item Selection :  \texttt{\textcolor{blue}{SELECT name, department FROM Student WHERE marks > 80;}}
+        \item Projection
+        \item Union and Set Difference
+        \item Join : \texttt{\textcolor{blue}{
+SELECT Student.name, Course.course\_name FROM Student INNER JOIN Course ON Student.course\_id = Course.course\_id;
+}}
+    \end{itemize}
+    
+\end{itemize}
+
+\end{frame}
+\begin{frame}{Methodology}{Query Processing and Transaction Management}
+
+\textbf{Query Processing}
+\begin{itemize}
+    \item Converts SQL queries into executable operations
+    \item Steps involved:
+    \begin{enumerate}
+        \item \textcolor{orange}{Query parsing}
+        \item \textcolor{orange}{Query optimization}
+        \item \textcolor{orange}{Query execution}
+    \end{enumerate}
+    \item Optimization selects the most efficient execution strategy
+\end{itemize}
+
+\vspace{0.4cm}
+
+\textbf{Transaction Management}
+\begin{itemize}
+    \item Ensures reliability in multi-user environments
+    \item Transactions follow ACID properties:
+    \begin{itemize}
+        \item Atomicity
+        \item Consistency
+        \item Isolation
+        \item Durability
+    \end{itemize}
+   
+\end{itemize}
+
+\end{frame}
+
+\section{Example}
+\begin{frame}{Example}
+RD helps develop and identify results between different databases.Let us understand this with an example.
+Table~\ref{tab:students} shows the list of students.
+Table~\ref{tab:courses} shows the list of courses students can opt for.
+Table~\ref{tab:studentcourses} shows the list of students registered for a particular course.
+\begin{columns}[T] % T = top aligned
+
+% -------- Left column --------
+\begin{column}{0.48\textwidth}
+\begin{table}
+\centering
+\caption{Students}
+\label{tab:students}
+\begin{tabular}{|c|c|}
+\hline
+Id & Name \\ \hline
+1 & Sam \\
+2 & Mary \\
+3 & Tine \\ \hline
+
+\end{tabular}
+\end{table}
+\end{column}
+
+% -------- Right column --------
+\begin{column}{0.48\textwidth}
+\begin{table}
+\centering
+\caption{Courses}
+\label{tab:courses}
+\begin{tabular}{|c|c|}
+\hline
+Id & Name \\ \hline
+1 & SQL Server \\
+2 & ASP.NET MVC \\
+3 & MongoDB \\
+4 & Java \\
+5 & PHP \\ \hline
+\end{tabular}
+\end{table}
+\end{column}
+
+\end{columns}
+\end{frame}
+
+\begin{frame}{Example (continued)}
+Figure~\ref{fig:relational-db-model} shows the relation between different tables(data) using arrows
+\begin{columns}[T] % Top aligned
+
+% -------- LEFT: TABLE --------
+\begin{column}{0.48\textwidth}
+\begin{table}
+\centering
+\caption{StudentCourses}
+\label{tab:studentcourses}
+\begin{tabular}{|c|c|}
+\hline
+StudentId & CourseId \\ \hline
+1 & 1 \\
+1 & 2 \\
+1 & 3 \\
+2 & 3 \\
+2 & 4 \\
+3 & 3 \\
+3 & 5 \\ \hline
+\end{tabular}
+\end{table}
+\end{column}
+
+% -------- RIGHT: IMAGE --------
+\begin{column}{0.48\textwidth}
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]{dbms_latex.jpg}
+\caption{Relational Database Model}
+\label{fig:relational-db-model}
+\end{figure}
+\end{column}
+
+\end{columns}
+
+\end{frame}
+
+\section{Results}
+\begin{frame}{Results}
+The following results demonstrate that DBMS is an essential
+component for modern applications requiring reliable and
+efficient data handling.
+    \begin{itemize}
+        \item The implementation of a Database Management System significantly \textbf{improves data organization and accessibility.}
+        \item By using \textbf{structured schemas and normalization techniques, data redundancy} is minimized and \textbf{data integrity} is maintained.
+        \item Query processing using SQL enables fast and efficient retrieval of required information.
+    \end{itemize}
+    \transfade[duration=0.2]
+\end{frame}
+
+\section{Conclusion}
+\begin{frame}{Conclusion}
+    \begin{enumerate}
+        \item Enables efficient and secure management of large data volumes
+        \item Provides structured data storage and fast querying
+        \item Ensures reliable transaction management
+        \item Overcomes limitations of traditional file system
+        \item Evolving with cloud computing and big data technologies
+        \item Essential for building scalable, data-driven applications
+    \end{enumerate}
+    \transfade[duration=0.2]
+\end{frame}
+
+\section{References}
+\begin{frame}{References}
+Database systems efficiently manage large volumes of data \cite{silberschatz}.
+Relational models are widely adopted in modern applications \cite{elmasri}.
+\begin{thebibliography}{00}
+
+\bibitem{silberschatz}
+A. Silberschatz, H. F. Korth, and S. Sudarshan,
+\textit{Database System Concepts},
+6th ed. New York, NY, USA: McGraw-Hill, 2011.
+
+\bibitem{elmasri}
+R. Elmasri and S. B. Navathe,
+\textit{Fundamentals of Database Systems},
+7th ed. Boston, MA, USA: Pearson, 2016.
+
+
+\end{thebibliography}
+\end{frame}
+\end{document}
+
+
+
+
+
+

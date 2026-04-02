@@ -1,0 +1,170 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{Database Management System\\
+{\footnotesize \textsuperscript{*}All about Data and Its Management}
+\thanks{Identify applicable funding agency here. If none, delete this.}
+}
+
+\author{\IEEEauthorblockN{1\textsuperscript{st} Darshana Kulkarni}
+\IEEEauthorblockA{\textit{COEP Technological University} \\
+\textit{Computer Science And Engineering}\\
+Pune, India \\
+mothersdarshana@gmail.com}
+\and
+\IEEEauthorblockN{2\textsuperscript{nd} Disha Kulkarni}
+\IEEEauthorblockA{\textit{COEP Technological University} \\
+\textit{Electronics And Telecommunication}\\
+Pune, India \\
+mothersdisha@gmail.com}
+}
+\maketitle
+\begin{abstract}
+A Database Management System (DBMS) is a software system designed to efficiently store, manage, and retrieve large volumes of structured data. With the rapid growth of data in modern applications, DBMS plays a crucial role in ensuring data consistency, integrity, security, and availability. This paper provides an overview of database management systems, highlighting their fundamental concepts, architecture, and core functionalities such as data modeling, query processing, transaction management, and concurrency control.
+\end{abstract}
+
+\begin{IEEEkeywords}
+relational, hierarchical, network, and object-oriented
+\end{IEEEkeywords}
+
+\section{Introduction}
+In today’s digital era, data has become a critical resource for organizations and individuals. Traditional file-based systems faced several limitations such as data redundancy, inconsistency, lack of security, and difficulty in accessing data efficiently. To overcome these challenges, Database Management Systems (DBMS) were introduced.
+
+A DBMS provides a \textbf{structured way to store, manage, and retrieve data using well-defined mechanisms}. It acts as an interface between users and the database, ensuring that data remains consistent, secure, and easily accessible. DBMS supports multiple users, handles large datasets, and allows efficient query execution through languages such as Structured Query Language (SQL).
+
+This paper discusses the fundamental concepts of DBMS, its working methodology, and the results achieved through its implementation in real-world scenarios.
+\section{Methodology}
+The methodology of a Database Management System involves systematic processes for data \begin{enumerate}
+    \item Storage
+    \item Retrieval
+    \item Manipulation
+\end{enumerate} Initially, data is modeled using appropriate data models such as relational, hierarchical, or object-oriented models. Among these, the relational model is widely adopted due to its simplicity and flexibility.
+
+Data is stored in tables consisting of rows and columns, and relationships among data are maintained using keys. SQL is used to perform operations such as data insertion, deletion, updating, and querying. Transaction management techniques are employed to ensure ACID (Atomicity, Consistency, Isolation, Durability) properties, which guarantee reliable database operations.
+\subsection{Data Models}
+Data models define the logical structure of a database and determine how data is stored, organized, and accessed. Common data models include hierarchical, network, relational, and object-oriented models. Among these, the relational data model is the most widely used due to its simplicity and flexibility. In this model, data is represented in the form of tables consisting of rows and columns, where relationships between tables are maintained using primary and foreign keys. Data models help in maintaining data consistency and provide a clear abstraction for database design.
+
+\subsection{Relational Algebra Operations}
+Relational algebra is a procedural query language that provides a formal foundation for database operations. It consists of a set of operations that take one or more relations as input and produce a new relation as output. Fundamental operations include selection, projection, union, set difference, and join. Selection is used to retrieve tuples satisfying a given condition, projection extracts specific attributes, and join combines related relations based on common attributes. These operations form the basis for query optimization and efficient data retrieval in DBMS.
+
+\subsection{Query Processing}
+Query processing refers to the steps involved in translating and executing a high-level query written in Structured Query Language (SQL). The process includes query parsing, query optimization, and query execution. During optimization, the DBMS evaluates multiple execution strategies and selects the most efficient one based on factors such as indexing and data size. Efficient query processing reduces response time and improves overall system performance.
+
+\subsection{Transaction Management}
+Transaction management ensures the reliability and consistency of database operations in multi-user environments. A transaction is a sequence of operations performed as a single logical unit of work. DBMS enforces ACID properties—Atomicity, Consistency, Isolation, and Durability—to guarantee correct execution of transactions. Concurrency control mechanisms prevent conflicts during simultaneous access, while recovery techniques protect data from system failures and crashes.
+
+\section{Ease of Use}
+DBMS simplifies data management by providing a structured and user-friendly interface through SQL. It reduces data redundancy, ensures consistency, and supports secure multi-user access. Unlike file-based systems, DBMS automates storage, retrieval, and maintenance of data efficiently.
+\section{Relational Database}
+This helps develop and identify results between different databases.Let us understand this with an example.
+Table~\ref{tab:students} shows the list of students.
+Table~\ref{tab:courses} shows the list of courses students can opt for.
+Table~\ref{tab:studentcourses} shows the list of students registered for a particular course.
+Figure~\ref{tab : Relational Database Model} shows the relation between different tables(data) using arrows
+\begin{table}[h]
+\centering
+\caption{Students}
+\label{tab:students}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Id} & \textbf{Name} \\
+\hline
+1 & Sam \\
+2 & Mary \\
+3 & Tine \\
+\hline
+\end{tabular}
+\end{table}
+\begin{table}[h]
+\centering
+\caption{Courses}
+\label{tab:courses}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Id} & \textbf{Name} \\
+\hline
+1 & SQL Server \\
+2 & ASP.NET MVC \\
+3 & MongoDB \\
+4 & Java \\
+5 & PHP \\
+\hline
+\end{tabular}
+\end{table}
+\begin{table}[h]
+\centering
+\caption{StudentCourses}
+\label{tab:studentcourses}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{StudentId} & \textbf{CourseId} \\
+\hline
+1 & 1 \\
+1 & 2 \\
+1 & 3 \\
+2 & 3 \\
+2 & 4 \\
+3 & 3 \\
+3 & 5 \\
+\hline
+\end{tabular}
+\end{table}
+\begin{figure}[htbp]
+  \includegraphics[width=\linewidth]{dbms_latex.jpg}
+  \caption{Relational Database Model}
+  \label{tab : Relational Database Model}
+\end{figure}
+\section{Relational Algebra}
+Relational algebra provides a formal foundation for database query processing. 
+The selection operation is defined as:
+\[
+\sigma_{Marks > 80}(Student)
+\]
+\section{Results}
+The following results demonstrate that DBMS is an essential component for modern applications requiring reliable and efficient data handling.
+\begin{itemize}
+    \item The implementation of a Database Management System significantly improves data organization and accessibility.
+    \item By using \textbf{structured schemas} and normalization techniques, data redundancy is minimized and data integrity is maintained.
+    \item Query processing using SQL enables fast and efficient retrieval of required information.
+\end{itemize}
+\section{Conclusion}
+Database Management Systems play a crucial role in managing large volumes of data efficiently and securely. This paper presented an overview of DBMS concepts, methodology, and outcomes, highlighting their importance in modern computing environments. By providing structured data storage, efficient querying, and robust transaction management, DBMS addresses the limitations of traditional data management approaches.
+
+With the \textbf{growing demand for data-driven applications}, DBMS continues to evolve with advancements in cloud computing and big data technologies. Understanding DBMS fundamentals is essential for designing reliable and scalable information systems in today’s data-centric world.
+
+\section*{Acknowledgment}
+
+I would like to thank my instructor and peers for their guidance and support during the completion of this work.
+
+\section*{References}
+
+Database systems efficiently manage large volumes of data \cite{silberschatz}.
+Relational models are widely adopted in modern applications \cite{elmasri}.
+\begin{thebibliography}{00}
+
+\bibitem{silberschatz}
+A. Silberschatz, H. F. Korth, and S. Sudarshan,
+\textit{Database System Concepts},
+6th ed. New York, NY, USA: McGraw-Hill, 2011.
+
+\bibitem{elmasri}
+R. Elmasri and S. B. Navathe,
+\textit{Fundamentals of Database Systems},
+7th ed. Boston, MA, USA: Pearson, 2016.
+
+\bibitem{ieee}
+IEEE,
+``IEEE Editorial Style Manual,''
+IEEE, 2023.
+
+\end{thebibliography}
+\end{document}
